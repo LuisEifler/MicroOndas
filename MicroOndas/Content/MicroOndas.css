@@ -1,0 +1,679 @@
+:root {
+    --ink: #171b1e;
+    --muted: #6a737b;
+    --line: #dce1e4;
+    --paper: #f5f6f4;
+    --white: #fff;
+    --steel: #2a2e31;
+    --dark: #17191b;
+    --screen: #07180f;
+    --green: #57e58b;
+    --accent: #f3a712;
+    --red: #d04444;
+    --blue: #2764dc;
+    --shadow: 0 18px 50px rgba(24,30,34,.12);
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 15% 0,#fff 0,transparent 32%),var(--paper);
+    color: var(--ink);
+    font-family: Inter,Segoe UI,Arial,sans-serif;
+    min-height: 100vh
+}
+
+button, input, textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.hidden {
+    display: none !important
+}
+
+.topbar {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 30px 32px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7d858b;
+    margin: 0 0 6px
+}
+
+.topbar h1 {
+    font-size: clamp(28px,4vw,46px);
+    letter-spacing: -.04em;
+    margin: 0
+}
+
+.subtitle {
+    margin: 5px 0 0;
+    color: var(--muted)
+}
+
+.auth-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: flex-end
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 9px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+    .status-chip span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #a9afb4
+    }
+
+    .status-chip.online span {
+        background: #20a45b;
+        box-shadow: 0 0 0 4px rgba(32,164,91,.12)
+    }
+
+    .status-chip.offline {
+        color: #7a4242
+    }
+
+        .status-chip.offline span {
+            background: #d75858
+        }
+
+.workspace {
+    position: relative;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 32px 42px;
+    display: grid;
+    grid-template-columns: minmax(0,1.7fr) minmax(320px,.7fr);
+    gap: 22px
+}
+
+.microwave-card, .program-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow)
+}
+
+.microwave-card {
+    padding: 20px
+}
+
+.microwave-shell {
+    display: grid;
+    grid-template-columns: minmax(320px,1fr) 310px;
+    gap: 18px;
+    padding: 18px;
+    background: linear-gradient(140deg,#34393d,#1f2225);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08)
+}
+
+.door {
+    position: relative;
+    min-height: 555px;
+    border-radius: 13px;
+    border: 12px solid #44494d;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 52%,#30363a,#111416 65%,#050606);
+    box-shadow: inset 0 0 55px #000
+}
+
+.door-grid {
+    position: absolute;
+    inset: 23px;
+    border-radius: 6px;
+    background-image: radial-gradient(rgba(255,255,255,.19) 1px,transparent 1px);
+    background-size: 7px 7px;
+    opacity: .43
+}
+
+.door:after {
+    content: "";
+    position: absolute;
+    right: 15px;
+    top: 17%;
+    bottom: 17%;
+    width: 11px;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#555b60,#858b8f,#404448)
+}
+
+.door-label {
+    position: absolute;
+    bottom: 10px;
+    left: 18px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: .18em
+}
+
+.glow {
+    position: absolute;
+    inset: 20% 22%;
+    border-radius: 50%;
+    background: #f0a938;
+    filter: blur(45px);
+    opacity: 0;
+    transition: opacity .3s
+}
+
+.glow.on {
+    opacity: .28
+}
+
+.control-panel {
+    background: linear-gradient(155deg,#2b2e31,#1c1e20);
+    border-radius: 13px;
+    padding: 17px;
+    color: #fff
+}
+
+.brand {
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: .17em;
+    font-size: 13px;
+    margin: 3px 0 14px
+}
+
+    .brand span {
+        color: var(--accent)
+    }
+
+.display {
+    background: var(--screen);
+    border: 2px inset #53585b;
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--green);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.6)
+}
+
+    .display strong {
+        display: block;
+        text-align: right;
+        font: 700 45px/1.2 Consolas,monospace;
+        letter-spacing: .04em;
+        margin: 4px 0
+    }
+
+.display-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font: 11px/1.3 Consolas,monospace;
+    color: #b7f5ca
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 13px 0
+}
+
+.control-panel label {
+    font-size: 11px;
+    color: #c7cccf
+}
+
+.control-panel input {
+    width: 100%;
+    margin-top: 5px;
+    background: #383c40;
+    border: 1px solid #555c61;
+    color: #fff;
+    border-radius: 7px;
+    padding: 9px;
+    outline: none
+}
+
+    .control-panel input:focus {
+        border-color: var(--accent)
+    }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px
+}
+
+    .keypad button {
+        min-height: 47px;
+        border: 0;
+        border-radius: 8px;
+        background: #494e52;
+        color: #fff;
+        font-weight: 800;
+        box-shadow: inset 0 1px rgba(255,255,255,.1)
+    }
+
+        .keypad button:hover {
+            filter: brightness(1.12)
+        }
+
+    .keypad .muted {
+        font-size: 12px;
+        background: #5c6267
+    }
+
+    .keypad .accent {
+        background: var(--blue)
+    }
+
+    .keypad .start {
+        background: #198754
+    }
+
+    .keypad .stop {
+        background: #ad3434;
+        font-size: 11px
+    }
+
+    .keypad .wide {
+        grid-column: span 2
+    }
+
+.heating-output {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 16px;
+    background: #fafbfa
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px
+}
+
+    .section-heading span {
+        display: block;
+        font-weight: 800
+    }
+
+    .section-heading small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px
+    }
+
+.heating-string {
+    min-height: 84px;
+    max-height: 190px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: #202427;
+    color: #81efa7;
+    font: 14px/1.65 Consolas,monospace;
+    overflow-wrap: anywhere
+}
+
+.program-card {
+    padding: 20px;
+    max-height: 807px;
+    overflow: auto
+}
+
+.button {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-weight: 750;
+    font-size: 13px
+}
+
+    .button.primary {
+        background: var(--blue);
+        color: #fff
+    }
+
+    .button.ghost {
+        background: #fff;
+        border-color: var(--line);
+        color: var(--ink)
+    }
+
+.manual-option, .program-item {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 11px;
+    padding: 13px;
+    margin-bottom: 9px;
+    transition: .15s
+}
+
+    .manual-option:hover, .program-item:hover {
+        border-color: #aeb7bd;
+        transform: translateY(-1px)
+    }
+
+    .manual-option.selected, .program-item.selected {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(39,100,220,.1)
+    }
+
+    .manual-option strong, .manual-option span {
+        display: block
+    }
+
+    .manual-option span {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 4px
+    }
+
+.program-item {
+    position: relative
+}
+
+.program-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px
+}
+
+.program-name {
+    font-weight: 800
+}
+
+.program-item.custom .program-name {
+    font-style: italic
+}
+
+.badge {
+    font-size: 10px;
+    border-radius: 99px;
+    padding: 4px 7px;
+    background: #edf1f4;
+    color: #667078;
+    white-space: nowrap
+}
+
+.custom .badge {
+    background: #fff1cf;
+    color: #775b0f
+}
+
+.program-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px
+}
+
+.program-actions {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px
+}
+
+    .program-actions button {
+        border: 1px solid var(--line);
+        background: #f7f8f7;
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 11px
+    }
+
+    .program-actions .delete {
+        color: #a32e2e
+    }
+
+.program-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    color: #4f585f;
+    font-size: 13px;
+    line-height: 1.55
+}
+
+    .program-details strong {
+        color: var(--ink)
+    }
+
+.lock-overlay {
+    display: none;
+    position: absolute;
+    inset: 0 32px 42px;
+    background: rgba(245,246,244,.79);
+    backdrop-filter: blur(4px);
+    z-index: 5;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center
+}
+
+.is-locked .lock-overlay {
+    display: flex
+}
+
+.lock-overlay div {
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: 15px;
+    padding: 24px;
+    max-width: 420px
+}
+
+.lock-overlay strong, .lock-overlay span {
+    display: block
+}
+
+.lock-overlay span {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,18,20,.58);
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 18px
+}
+
+    .modal.open {
+        display: flex
+    }
+
+.modal-panel {
+    width: min(430px,100%);
+    border: 0;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(0,0,0,.28);
+    overflow: hidden
+}
+
+    .modal-panel.large {
+        width: min(690px,100%)
+    }
+
+.modal-header, .modal-body, .modal-footer {
+    padding: 19px 22px
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--line)
+}
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 22px
+    }
+
+.modal-body {
+    display: grid;
+    gap: 13px
+}
+
+    .modal-body label {
+        font-size: 12px;
+        font-weight: 750;
+        color: #525b62
+    }
+
+    .modal-body input, .modal-body textarea {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 10px 11px;
+        border: 1px solid #cdd3d7;
+        border-radius: 8px;
+        outline: none
+    }
+
+        .modal-body input:focus, .modal-body textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(39,100,220,.1)
+        }
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid var(--line)
+}
+
+.form-help {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0
+}
+
+.form-grid {
+    grid-template-columns: 1fr 1fr
+}
+
+    .form-grid .full {
+        grid-column: 1/-1
+    }
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    max-width: 420px;
+    background: #24292d;
+    color: #fff;
+    border-radius: 10px;
+    padding: 13px 16px;
+    box-shadow: var(--shadow);
+    font-size: 13px
+}
+
+    .toast.error {
+        background: #a83737
+    }
+
+@media(max-width:1000px) {
+    .workspace {
+        grid-template-columns: 1fr
+    }
+
+    .program-card {
+        max-height: none
+    }
+
+    .microwave-shell {
+        grid-template-columns: minmax(280px,1fr) 300px
+    }
+
+    .door {
+        min-height: 500px
+    }
+}
+
+@media(max-width:720px) {
+    .topbar {
+        padding: 22px 16px 16px;
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .auth-area {
+        justify-content: flex-start
+    }
+
+    .workspace {
+        padding: 0 16px 28px
+    }
+
+    .microwave-card {
+        padding: 10px
+    }
+
+    .microwave-shell {
+        grid-template-columns: 1fr;
+        padding: 10px
+    }
+
+    .door {
+        min-height: 230px
+    }
+
+    .control-panel {
+        max-width: 420px;
+        width: 100%;
+        margin: auto
+    }
+
+    .lock-overlay {
+        inset: 0 16px 28px
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr
+    }
+
+        .form-grid .full {
+            grid-column: auto
+        }
+}

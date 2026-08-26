@@ -1,0 +1,130 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Micro-ondas Digital — Nível 4</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/MicroOndas.css")" />
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Avaliação de Orientação a Objetos</p>
+            <h1>Micro-ondas Digital</h1>
+            <p class="subtitle">Implementação completa até o Nível 4</p>
+        </div>
+        <div class="auth-area">
+            <span id="apiStatus" class="status-chip offline"><span></span>API não autenticada</span>
+            <button id="credentialsButton" class="button ghost" type="button">Credenciais</button>
+            <button id="logoutButton" class="button ghost hidden" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main id="application" class="workspace is-locked" aria-busy="true">
+        <section class="microwave-card" aria-label="Painel do micro-ondas">
+            <div class="microwave-shell">
+                <div class="door" aria-hidden="true">
+                    <div class="door-grid"></div>
+                    <div class="glow" id="doorGlow"></div>
+                </div>
+
+                <div class="control-panel">
+                    <div class="brand">MICRO<span>WAVE</span></div>
+                    <div class="display" aria-live="polite">
+                        <div class="display-row">
+                            <span id="displayProgram">Manual</span>
+                            <span id="stateText">Parado</span>
+                        </div>
+                        <strong id="displayTime">00:00</strong>
+                        <div class="display-row">
+                            <span id="displayPower">Potência 10</span>
+                            <span id="displayCharacter">Caractere .</span>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <label>Tempo (segundos)
+                            <input id="timeInput" type="number" min="1" max="120" inputmode="numeric" placeholder="Ex.: 90" />
+                        </label>
+                        <label>Potência
+                            <input id="powerInput" type="number" min="1" max="10" inputmode="numeric" placeholder="10" />
+                        </label>
+                    </div>
+
+                    <div class="keypad" aria-label="Teclado digital">
+                        <button type="button" data-number="1">1</button><button type="button" data-number="2">2</button><button type="button" data-number="3">3</button>
+                        <button type="button" data-number="4">4</button><button type="button" data-number="5">5</button><button type="button" data-number="6">6</button>
+                        <button type="button" data-number="7">7</button><button type="button" data-number="8">8</button><button type="button" data-number="9">9</button>
+                        <button id="clearButton" type="button" class="muted">Limpar</button><button type="button" data-number="0">0</button><button id="addTimeButton" type="button" class="accent">+30s</button>
+                        <button id="startButton" type="button" class="start wide">Iniciar / Aquecer</button>
+                        <button id="pauseButton" type="button" class="stop">Pausar / Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="heating-output">
+                <div class="section-heading"><span>Processamento do aquecimento</span><small>Atualizado a cada segundo</small></div>
+                <div id="heatingString" class="heating-string" aria-live="polite">Aguardando início do aquecimento...</div>
+            </div>
+        </section>
+
+        <aside class="program-card">
+            <div class="section-heading">
+                <div><span>Programas</span><small>Predefinidos e customizados</small></div>
+                <button id="newProgramButton" type="button" class="button primary">Novo programa</button>
+            </div>
+            <button id="manualButton" type="button" class="manual-option selected">
+                <strong>Modo manual</strong><span>1–120 segundos • potência 1–10</span>
+            </button>
+            <div id="programList" class="program-list" aria-live="polite"></div>
+            <div id="programDetails" class="program-details">Selecione um programa para consultar as instruções.</div>
+        </aside>
+
+        <div id="lockOverlay" class="lock-overlay">
+            <div><strong>Autenticação necessária</strong><span>Configure as credenciais ou entre para habilitar o micro-ondas.</span></div>
+        </div>
+    </main>
+
+    <div id="message" class="toast hidden" role="alert"></div>
+
+    <div id="authModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <form id="authForm" class="modal-panel">
+            <div class="modal-header">
+                <div><p class="eyebrow">Segurança da API</p><h2 id="authTitle">Entrar</h2></div>
+            </div>
+            <div class="modal-body">
+                <p id="authHelp" class="form-help"></p>
+                <label>Usuário<input id="authUsername" type="text" autocomplete="username" required /></label>
+                <label>Senha<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required /></label>
+            </div>
+            <div class="modal-footer">
+                <button id="authCancelButton" type="button" class="button ghost">Fechar</button>
+                <button id="authSubmitButton" type="submit" class="button primary">Entrar</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="programModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="programModalTitle">
+        <form id="programForm" class="modal-panel large">
+            <div class="modal-header"><div><p class="eyebrow">Programa customizado</p><h2 id="programModalTitle">Novo programa</h2></div></div>
+            <div class="modal-body form-grid">
+                <label>Nome *<input id="programName" type="text" maxlength="80" required /></label>
+                <label>Alimento *<input id="programFood" type="text" maxlength="120" required /></label>
+                <label>Tempo em segundos *<input id="programTime" type="number" min="1" required /></label>
+                <label>Potência *<input id="programPower" type="number" min="1" max="10" required /></label>
+                <label>Caractere *<input id="programCharacter" type="text" maxlength="1" required /></label>
+                <label class="full">Instruções<textarea id="programInstructions" rows="4" maxlength="1000"></textarea></label>
+            </div>
+            <div class="modal-footer">
+                <button id="programCancelButton" type="button" class="button ghost">Cancelar</button>
+                <button type="submit" class="button primary">Salvar programa</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="@Url.Content("~/Scripts/MicroOndas.js")"></script>
+</body>
+</html>
